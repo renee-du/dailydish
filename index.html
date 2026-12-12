@@ -702,7 +702,7 @@ async function poster(){const S=STY,W=1080,H=1350,c=document.createElement('canv
  return new Promise(r=>c.toBlob(r,'image/png'));}
 let shareURL=null;
 /* ----- what to share: "With answers" (the interactive link) or "No spoilers" (the picture) ----- */
-const MODES={live:{tab:'tabLive',row:'rowLive',desc:'An interactive link that reveals each answer on hover.'},
+const MODES={live:{tab:'tabLive',row:'rowLive',desc:'An interactive link that shows each answer on hover.'},
  pic:{tab:'tabPic',row:'rowPic',desc:'A picture of your bowl and score, without your answers.'}};
 const MODEKEY='daily-dish:share-mode';
 let mode='live';try{if(localStorage.getItem(MODEKEY)==='pic')mode='pic';}catch(e){}
@@ -820,7 +820,7 @@ const url=p=>p;
    <button class="tab" role="tab" id="tabLive" type="button" aria-selected="true" aria-controls="shWrap">With answers</button>
    <button class="tab" role="tab" id="tabPic" type="button" aria-selected="false" aria-controls="shWrap" tabindex="-1">No spoilers</button>
   </div>
-  <p class="tabdesc" id="tabDesc">An interactive link that reveals each answer on hover.</p>
+  <p class="tabdesc" id="tabDesc">An interactive link that shows each answer on hover.</p>
   <div class="shwrap" id="shWrap" data-mode="live" role="tabpanel" aria-labelledby="tabLive">
    <div class="shlive" id="shLive"></div>
    <img id="shImg" alt="Your bowl, facing front, with your score">
