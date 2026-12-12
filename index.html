@@ -310,24 +310,33 @@ function grainify(g,amt){const c=g.canvas,id=g.getImageData(0,0,c.width,c.height
 const TEMPV=5;
 const SPC={},SHRIMP_IMG=new Image();SHRIMP_IMG.onload=()=>{for(const k in SPC)delete SPC[k];};SHRIMP_IMG.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFAElEQVR4nNVZz2siVxz/RKxUiAEPRlOoiiCkgY2/WNmDLngoiNCAe+0ph5KTUPbWnHrYPyDQ4x7mlD2UwkKWFWFhQ9k9lMDYmh56ECS6kGoGOqCCYSNOD5Pv+Gac2cwbZ9f2A8LMOG/e9/O+P973+33A/xxrH/PjQrygmD3fv3jr2ryuEjAKXI5F4asWtfv3z99o141uD83JGD8N/lhKBlcIkODlWFT3vHUl4e/JZOH95mSMw+0dSPIITwfvliLhdTqQIMQLSjkWhScRwazTB6Curg0zUbL+9WWnd64Bs1W3KbircDQZrToASPII4lD+5IITuCdlTaZ+erYywQlck7Mrz2suxgjlFnFHTmxHeKPAlVIe3lQSADBttSGcQnGDBNcK0upv/frMchzr3J5ERBP65Oh4Icy64fS2NFALp5Utv1+b1AzGqNTo9oBuD2D95EL/rhuwbUKpzRAAc9sd7D9WePYANx3fFoHvwl8CMF/9wf5jxZtK4mRFEcmzzGAyhZOj45WFU8cEhHhBqZTyK98LbBF4OngHSR5pDkrCA+7asxPYduLLm2uEE0kIXdVsyGmtYBZpPgZZWwTUdDetpG6Fbk7GKJu8xwptjPkAUJuklfn33IGjVILyfLp++Y+ErH99YfMy4v3zN1ry50Yxw03AikSj28Pe999ajpm22tr1QGxDHMrauGWJOC5oUpshpAD4qkXsmQhqhlmnj1AwAAxl+KpFVFpt5MQ2sv51xSmROwlY2TXVutNWG0/qrwEAh9s7AABPImJv8lQSYQDlTp98SuElYetlKxIkaOaXnwEAYvbhwn+APmI1uj3NV4jEtNXGrNOHJI+we/6Ci4AtE2LDnwCVTG4jCIgj1SRMcFeYJbBmFwoGUAunubTAvRMTGXEoA7gtKbMPdatvBUke8U53J5YOY0K8oOQ2grpnRq2Q4BR9CGwnA1DNq1LK40n9tW2HdrUvZCTCgjRmtsEBag/p/sEjAOp+YbfYcX1rZx0+txHUBKd7QK+hRreHLb8fmQf3dCVn/fTM1h6xVDptJnw5FtVWmRWeBZkU1ReZB/cW3inHorDT+Fq6M0cwq5nPd79RAGD3/MWaEC8o4lDWtEDhlAVFJLsRDHCJAAnP2q0QLyihYEAjQ4KTVj7kLzxwTQNG4YkQwcwXCLNO3/bubYQrPmAVLYzPm5Mx9i/errF7CIHHbFhwa0CIF0wTL6edCEme7+bGPcFOGOXSAJWSh9s7EOIF5UMnMI1uz7L/05yMEQoGIA5lXN5cQ5JH2o9I2YUjE/JVi6iU8ijHotzHSEK8oBxu78CTiKBSyuP+wSOEc0lc3lxDHMrc3W5uE5p1+pjiNosEUIaa4JlNaHxWC6cXyE5bbXhTSWQAZKAWPDy1syMNkK16U0l4EhHL9MAMFJ1Ye3cS/wlcBMi2ATVfYVPhu/qdrOmYEXYahRxpgEiwk1r5Azk7W/D7qkVI8gizTl/7AfPTHh5w+YBRkJOjY117JbcR1Eg0J2P8+MMBAGgVF10Dap8phHlS5/SoiosA9YPIkak7Vz890wiQeewx58PAbe6DeQ2Q2gyhdSXhi88+BwDH52zcA2rhtELFOzCvfammZYsWNj34/bc/tRY9geL9MmfFjgYZSbSuJADQNbiMIGFDwYArghMcD2589bV6IvPXq4VvUJlJKQJbUrJZ6Sc9I+NFLZzWncSvuov9n8W/dnv44Q1HMFUAAAAASUVORK5CYII=';
 
-/* nori, tucked in at the back of the bowl the way ramen shops do it: a clean sheet with a halftone dot texture,
-   its top edge against the bowl wall and its lower part slipping under the broth, with a couple of noodles across it */
+/* nori, tucked in at the back of the bowl the way ramen shops do it. Real nori is matte and nearly black-green, with a
+   fibrous, mottled texture, slightly soft edges and a faint crease where it bends; its lower part slips under the broth,
+   with a couple of noodles lying across it */
 function seaweedSprite(KEY){const N=48,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
- const C={base:'#1f4a2c',dot:'#3b7a48',dot2:'#5c9c62',edge:'#4f8f5a',dk:'#13301c',noo:'#f3cf7a',nooD:'#c99a45',sunk:'#5b4f22',sunk2:'#463c1a'};
- const x0=7,x1=41,y0=11,y1=37;   /* a 34 x 26 sheet; the lower 10 rows sink into the broth */
- const sink=y1-8,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ const C={base:'#1a3622',deep:'#11261a',fib:'#26492f',fib2:'#33603d',fleck:'#4a7d52',crease:'#2c5235',out:'#0c1c12',
+  noo:'#f3cf7a',nooD:'#c99a45',sunk:'#5b4f22',sunk2:'#463c1a'};
+ const x0=7,x1=41,y0=11,y1=37,sink=y1-8,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ /* soft edges: each row/column can be in or out by a pixel, the way a torn-off sheet is never perfectly straight */
+ const L=[],R=[];for(let y=0;y<N;y++){L[y]=x0+(rnd()<.09?1:0);R[y]=x1-(rnd()<.09?1:0);}
+ const T=[];for(let x=0;x<N;x++)T[x]=y0+(rnd()<.1?1:0);
+ /* fibres: short horizontal streaks, like the pressed seaweed strands in a real sheet */
+ const F=new Uint8Array(N*N);for(let k=0;k<70;k++){const fy=y0+1+Math.floor(rnd()*(sink-y0-1)),fx=x0+Math.floor(rnd()*(x1-x0)),len=2+Math.floor(rnd()*5),lv=rnd()<.3?2:1;for(let i=0;i<len;i++)if(fx+i<x1)F[fy*N+fx+i]=Math.max(F[fy*N+fx+i],lv);}
+ const M=new Uint8Array(N*N);
  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+  if(x<L[y]||x>=R[y]||y<T[x])continue;
   const th=(B4[(y%4)*4+(x%4)]+.5)/16;
-  /* under the broth: the sheet thins out (dithered) so the soup shows through */
-  if(y>=sink){const d=(y-sink+1)/(y1-sink);if(th<d*1.05)continue;}
-  const light=1-((x-x0)/(x1-x0)*.55+(y-y0)/(y1-y0)*.45);
-  let col=C.base;if(th<light*.62)col=(th<light*.22&&light>.7)?C.dot2:C.dot;
-  if(y>=sink)col=(y-sink<3)?C.sunk2:C.sunk;   /* seen through the broth: olive brown */
-  if(y===y0||(x===x0&&y<sink))col=C.edge;
-  if(x===x1-1&&y<sink)col=C.dk;
+  if(y>=sink){const d=(y-sink+1)/(y1-sink);if(th<d*1.05)continue;g.fillStyle=(y-sink<3)?C.sunk2:C.sunk;g.fillRect(x,y,1,1);M[y*N+x]=2;continue;}
+  M[y*N+x]=1;
+  let col=rnd()<.35?C.deep:C.base;                         /* mottled, not flat */
+  if(F[y*N+x]===1)col=C.fib;if(F[y*N+x]===2)col=C.fib2;
+  if(rnd()<.025)col=C.fleck;                                /* the odd lighter fleck */
+  /* a faint crease where the sheet bends over the noodles */
+  const cr=Math.round(x0+3+(y-y0)*.5);if(x===cr&&y<sink-1)col=C.crease;
   g.fillStyle=col;g.fillRect(x,y,1,1);}
- /* outline on the top and the sides, down to where it meets the broth */
- g.fillStyle=KEY;g.fillRect(x0-1,y0-1,x1-x0+2,1);g.fillRect(x0-1,y0,1,sink-y0);g.fillRect(x1,y0,1,sink-y0);
+ /* a soft, dark green outline (not a hard line) on the top and sides, down to the broth */
+ g.fillStyle=C.out;for(let y=0;y<sink;y++)for(let x=0;x<N;x++){const i=y*N+x;if(M[i])continue;if((y<N-1&&M[i+N]===1)||(x>0&&M[i-1]===1)||(x<N-1&&M[i+1]===1))g.fillRect(x,y,1,1);}
  /* two noodles lying across the sunken part, each crossing only part of the sheet */
  const noodle=(xa,xb,ya,amp,ph)=>{for(let x=xa;x<xb;x++){const y=Math.round(ya+Math.sin(x*.45+ph)*amp);g.fillStyle=C.noo;g.fillRect(x,y,1,1);g.fillStyle=C.nooD;g.fillRect(x,y+1,1,1);}};
  noodle(x0-2,x0+22,sink+1,1.5,0);noodle(x0+12,x1+2,sink+5,1.3,2.4);
@@ -625,7 +634,7 @@ function layout(codes){let seed=7;for(const c of codes.join(''))seed=(seed*31+c.
  let items,S=1.12;
  for(let tries=0;tries<14;tries++){S*=.93;items=base();items.forEach(it=>it.sc=S);const live=items.filter(i=>i.c!=='x');
   /* the nori is tucked in at the back of the bowl, its top edge against the wall, like a ramen shop plates it */
-  for(const it of live)if(it.c==='c'){const ph=-Math.PI/2+.14,hy=half(it)[1],r=B+.1-hy;it.u=Math.cos(ph)*r;it.v=Math.sin(ph)*r;it.a=ph+Math.PI/2;it.pin=true;}
+  for(const it of live)if(it.c==='c'){const ph=-Math.PI/2+.14,hy=half(it)[1],hx=half(it)[0],r=Math.sqrt(Math.max(0,(B-.04)**2-hx*hx))-hy;it.u=Math.cos(ph)*r;it.v=Math.sin(ph)*r;it.a=ph+Math.PI/2;it.pin=true;}
   for(let it=0;it<500;it++){let moved=0;
    for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){const o=sat(live[i],live[j]);if(!o)continue;const[p,x,y]=o,A=live[i],Bj=live[j],m=p*.5+.002,mi=A.pin?0:Bj.pin?2*m:m,mj=Bj.pin?0:A.pin?2*m:m;A.u-=x*mi;A.v-=y*mi;Bj.u+=x*mj;Bj.v+=y*mj;moved++;}
    for(const a of live){if(a.pin)continue;const w=outside(a);if(w>0){const d=Math.hypot(a.u,a.v)||1;a.u-=a.u/d*(w+.003);a.v-=a.v/d*(w+.003);moved++;}}
@@ -736,6 +745,11 @@ const MODEKEY='daily-dish:share-mode';
 let mode='live';try{if(localStorage.getItem(MODEKEY)==='pic')mode='pic';}catch(e){}
 /* the live preview is a second, read-only copy of this bowl, in its own shadow root so its ids don't clash with ours */
 let live=null;
+/* the "Cooking..." loader: once it is on screen it stays for at least a second, so it never just flickers */
+let loaderAt=0,pendingDone=false;const LOADER_MIN=1000;
+const loaderVisible=()=>$('shWrap').classList.contains('making')&&mode==='pic'&&!$('sheet').hidden;
+function noteLoader(){if(loaderVisible()&&!loaderAt)loaderAt=performance.now();}
+function finishLoader(){pendingDone=true;const wait=loaderAt?Math.max(0,LOADER_MIN-(performance.now()-loaderAt)):0;clearTimeout(finishLoader._t);finishLoader._t=setTimeout(()=>{$('shWrap').classList.remove('making');pendingDone=false;},wait);}
 function liveBowl(){if(live||!window.SOTD_BOWL)return live;const h=$('shLive');if(!h||!h.attachShadow)return null;
  const r=h.attachShadow({mode:'open'});
  for(const n of root.childNodes)if(n.nodeType===1&&n.tagName!=='SCRIPT')r.appendChild(n.cloneNode(true));
@@ -751,18 +765,19 @@ function setMode(m,focus){mode=m;try{localStorage.setItem(MODEKEY,m);}catch(e){}
  for(const k in MODES){const on=k===m,t=$(MODES[k].tab);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(MODES[k].row).hidden=!on;}
  $('tabDesc').textContent=MODES[m].desc;$('shWrap').dataset.mode=m;$('shWrap').setAttribute('aria-labelledby',MODES[m].tab);$('shMsg').textContent='';
  if(focus)$(MODES[m].tab).focus();
+ noteLoader();if(pendingDone)finishLoader();
  if(live){if(m==='live'&&!$('sheet').hidden)live.resume();else live.pause();}}
 for(const k in MODES){$(MODES[k].tab).addEventListener('click',()=>setMode(k));
  $(MODES[k].tab).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();setMode(e.key==='Home'?'live':e.key==='End'?'pic':(mode==='live'?'pic':'live'),true);}});}
 async function openShare(){if(!st.codes.length)return;$('sheet').hidden=false;$('shMsg').textContent='';$('txtBox').hidden=true;
  /* the panel's own bowl rests while the sheet covers it */
  PAUSED=true;hideTip();
- shortLink();$('shImg').removeAttribute('src');$('shWrap').classList.add('making');$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=true;
+ shortLink();$('shImg').removeAttribute('src');loaderAt=0;pendingDone=false;clearTimeout(finishLoader._t);$('shWrap').classList.add('making');$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=true;
  const lb=liveBowl();if(lb&&DATA){lb.serve(DATA,true);if(mode!=='live')lb.pause();}
  setMode(mode);$(MODES[mode].tab).focus({focusVisible:false});
  /* let the "Cooking..." loader paint and start moving before the picture is drawn (drawing holds up the page),
     and keep it up for at least a moment so it reads as a beat, not a flicker */
- const shownAt=performance.now();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,120))));shareBlob=await poster();if(shareBlob){if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(shareBlob);const fr=new FileReader();fr.onload=()=>{const im=$('shImg');im.onload=()=>setTimeout(()=>$('shWrap').classList.remove('making'),Math.max(0,900-(performance.now()-shownAt)));im.src=fr.result;};$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=false;fr.readAsDataURL(shareBlob);}}
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,120))));shareBlob=await poster();if(shareBlob){if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(shareBlob);const fr=new FileReader();fr.onload=()=>{const im=$('shImg');im.onload=finishLoader;im.src=fr.result;};$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=false;fr.readAsDataURL(shareBlob);}}
 $('shareB').addEventListener('click',openShare);
 const closeShare=()=>{$('sheet').hidden=true;if(live)live.pause();PAUSED=false;start();$('shareB').focus();};
 $('shX').addEventListener('click',closeShare);
