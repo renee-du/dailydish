@@ -703,7 +703,7 @@ async function poster(){const S=STY,W=1080,H=1350,c=document.createElement('canv
 let shareURL=null;
 /* ----- what to share: "With answers" (the interactive link) or "No spoilers" (the picture) ----- */
 const MODES={live:{tab:'tabLive',row:'rowLive',desc:'An interactive link that reveals each answer.'},
- pic:{tab:'tabPic',row:'rowPic',desc:'A picture of your score without your answers.'}};
+ pic:{tab:'tabPic',row:'rowPic',desc:'A picture of your score without each answer.'}};
 const MODEKEY='daily-dish:share-mode';
 let mode='live';try{if(localStorage.getItem(MODEKEY)==='pic')mode='pic';}catch(e){}
 /* the live preview is a second, read-only copy of this bowl, in its own shadow root so its ids don't clash with ours */
