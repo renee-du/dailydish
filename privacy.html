@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Dish privacy policy</title>
+<meta name="description" content="What the Daily Dish browser extension reads, sends and stores.">
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#0b1526;--panel:#0f1d33;--ink:#e6f3f8;--soft:#7fd8ea;--mute:#8aa5bd;--line:#2c4260;--acc:#ff5d8f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+main{max-width:720px;margin:0 auto;padding:48px 16px 72px}
+h1{margin:0 0 4px;font-size:28px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.meta{margin:0 0 32px;color:var(--mute);font-size:14px}
+h2{margin:36px 0 10px;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+p,li{color:var(--ink)}
+ul{padding-left:1.2em}
+li{margin:6px 0}
+a{color:var(--soft);text-underline-offset:3px}
+a:focus-visible{outline:2px solid #4de3ff;outline-offset:2px}
+.box{border:2px solid var(--line);background:var(--panel);padding:14px 16px;margin:16px 0}
+.box p{margin:0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border:1px solid var(--line)}
+th{color:var(--soft);font-weight:400;letter-spacing:.04em}
+code{color:#ffd7e3}
+footer{margin-top:48px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Daily Dish privacy policy</h1>
+<p class="meta">Effective December 12, 2026 · Applies to the Daily Dish browser extension and its share pages</p>
+
+<div class="box"><p><strong>In short:</strong> Daily Dish reads your finished Krillion results on your own screen. It sends nothing anywhere unless you open the Share sheet's <strong>With answers</strong> link, and then only that one bowl, so the link can be short. No accounts, no cookies, no analytics, no selling of data.</p></div>
+
+<p>Daily Dish is an unofficial fan project. It is not made by, endorsed by or affiliated with Krillion.</p>
+
+<h2>What the extension reads</h2>
+<ul>
+<li>It runs only on <code>krillion.io</code>, and only does anything once a dive's results are showing.</li>
+<li>From that results page it reads the dive number, your total score, and for each round the question, your answer, the points and the tier.</li>
+<li>It does not read other sites, your browsing history, form fields, passwords or anything outside the results.</li>
+</ul>
+
+<h2>What it sends, and when</h2>
+<p>Only in one case: when the Share sheet is open on the <strong>With answers</strong> tab, the extension sends that bowl to the Daily Dish link server at <code>dailydish.reneedu.workers.dev</code> (run on Cloudflare Workers) to make a short link. What is sent:</p>
+<table>
+<tr><th>Sent</th><th>Not sent</th></tr>
+<tr><td>Dive number, total score, the tier of each round, your answers, the questions</td><td>Your name, email, account, IP-based profile, cookies, browsing history, device identifiers</td></tr>
+</table>
+<ul>
+<li>The <strong>No spoilers</strong> picture is made entirely on your computer and is never uploaded.</li>
+<li>If the link server can't be reached, the extension uses a long link instead. That long link carries the bowl after the <code>#</code> in the address, a part browsers do not send to servers.</li>
+</ul>
+
+<h2>What is stored, and for how long</h2>
+<ul>
+<li><strong>On the link server:</strong> the bowl above, under a random 6-character id, for <strong>one year</strong>. After that it is deleted automatically. Anyone who has the link can view that bowl, so share it only with people you want to see your answers.</li>
+<li><strong>In your browser:</strong> the panel's position and your last chosen share tab (localStorage on krillion.io), and whether you closed the panel in the current tab (sessionStorage). These never leave your browser, and clearing krillion.io's site data removes them.</li>
+</ul>
+
+<h2>What we don't do</h2>
+<ul>
+<li>No accounts, sign-in, cookies, analytics, advertising or tracking.</li>
+<li>Data is never sold, rented or shared with anyone, and is used only to show the shared bowl.</li>
+<li>No data is used to determine creditworthiness or for lending purposes.</li>
+<li>The extension loads no remote code. Everything it runs ships inside the extension.</li>
+</ul>
+
+<h2>Service providers</h2>
+<p>Short links are served by Cloudflare Workers and stored in Cloudflare KV. Like any web host, Cloudflare processes basic request information (such as IP address) to deliver and protect the service, under the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>. Daily Dish does not keep request logs of its own. The share page itself is hosted on GitHub Pages (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>).</p>
+
+<h2>Deleting a shared bowl</h2>
+<p>To remove a bowl before the year is up, <a href="https://github.com/renee-du/dailydish/issues/new?title=Delete%20a%20shared%20bowl">open an issue</a> with its short link (for example <code>…workers.dev/aB3dEf</code>). It will be deleted, usually within a few days. You can also simply stop sharing the link.</p>
+
+<h2>Children</h2>
+<p>Daily Dish does not knowingly collect personal information from anyone, including children. Shared bowls contain only game answers.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new effective date. Changes to what is collected will also be noted in the extension's release notes.</p>
+
+<h2>Contact</h2>
+<p>Questions: <a href="https://github.com/renee-du/dailydish/issues">github.com/renee-du/dailydish/issues</a></p>
+
+<footer><a href="./">Daily Dish</a> · <a href="https://github.com/renee-du/dailydish">Source</a></footer>
+</main>
+</body>
+</html>

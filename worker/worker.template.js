@@ -2,7 +2,7 @@
  *   POST /api/bowl   from krillion.io only: stores one bowl, answers {id, url}
  *   GET  /<id>       the read-only bowl page, with that bowl built in
  *   GET  /           the same page; older links carry the bowl after the #
- * Storage: the BOWLS KV namespace, one JSON value per id.
+ * Storage: the BOWLS KV namespace, one JSON value per id, deleted automatically after one year.
  */
 const PAGE = __PAGE_HTML__;
 const ALLOWED_ORIGINS = ['https://krillion.io', 'https://www.krillion.io'];
@@ -67,7 +67,7 @@ export default {
       let id = '';
       for (let i = 0; i < 5; i++) { const t = newId(); if (!(await env.BOWLS.get(t))) { id = t; break; } }
       if (!id) return json({ error: 'busy' }, 503, cors(origin));
-      await env.BOWLS.put(id, JSON.stringify({ ...bowl, at: Date.now() }));
+      await env.BOWLS.put(id, JSON.stringify({ ...bowl, at: Date.now() }), { expirationTtl: 60 * 60 * 24 * 365 }); // kept for one year, then deleted
       return json({ id, url: `${url.origin}/${id}` }, 201, cors(origin));
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
