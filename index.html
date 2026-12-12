@@ -634,7 +634,9 @@ function layout(codes){let seed=7;for(const c of codes.join(''))seed=(seed*31+c.
  let items,S=1.12;
  for(let tries=0;tries<14;tries++){S*=.93;items=base();items.forEach(it=>it.sc=S);const live=items.filter(i=>i.c!=='x');
   /* the nori is tucked in at the back of the bowl, its top edge against the wall, like a ramen shop plates it */
-  for(const it of live)if(it.c==='c'){const ph=-Math.PI/2+.14,hy=half(it)[1],hx=half(it)[0],r=Math.sqrt(Math.max(0,(B-.04)**2-hx*hx))-hy;it.u=Math.cos(ph)*r;it.v=Math.sin(ph)*r;it.a=ph+Math.PI/2;it.pin=true;}
+  for(const it of live)if(it.c==='c'){const ph=-Math.PI/2+.14;it.a=ph+Math.PI/2;it.pin=true;
+   /* as far out as it can go while staying inside the broth at every spin (outside() allows for the perspective) */
+   let r=B;const at=r=>{it.u=Math.cos(ph)*r;it.v=Math.sin(ph)*r;};at(r);while(r>0&&outside(it)>0){r-=.005;at(r);}r=Math.max(0,r-.02);at(r);}
   for(let it=0;it<500;it++){let moved=0;
    for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){const o=sat(live[i],live[j]);if(!o)continue;const[p,x,y]=o,A=live[i],Bj=live[j],m=p*.5+.002,mi=A.pin?0:Bj.pin?2*m:m,mj=Bj.pin?0:A.pin?2*m:m;A.u-=x*mi;A.v-=y*mi;Bj.u+=x*mj;Bj.v+=y*mj;moved++;}
    for(const a of live){if(a.pin)continue;const w=outside(a);if(w>0){const d=Math.hypot(a.u,a.v)||1;a.u-=a.u/d*(w+.003);a.v-=a.v/d*(w+.003);moved++;}}
@@ -745,11 +747,6 @@ const MODEKEY='daily-dish:share-mode';
 let mode='live';try{if(localStorage.getItem(MODEKEY)==='pic')mode='pic';}catch(e){}
 /* the live preview is a second, read-only copy of this bowl, in its own shadow root so its ids don't clash with ours */
 let live=null;
-/* the "Cooking..." loader: once it is on screen it stays for at least a second, so it never just flickers */
-let loaderAt=0,pendingDone=false;const LOADER_MIN=1000;
-const loaderVisible=()=>$('shWrap').classList.contains('making')&&mode==='pic'&&!$('sheet').hidden;
-function noteLoader(){if(loaderVisible()&&!loaderAt)loaderAt=performance.now();}
-function finishLoader(){pendingDone=true;const wait=loaderAt?Math.max(0,LOADER_MIN-(performance.now()-loaderAt)):0;clearTimeout(finishLoader._t);finishLoader._t=setTimeout(()=>{$('shWrap').classList.remove('making');pendingDone=false;},wait);}
 function liveBowl(){if(live||!window.SOTD_BOWL)return live;const h=$('shLive');if(!h||!h.attachShadow)return null;
  const r=h.attachShadow({mode:'open'});
  for(const n of root.childNodes)if(n.nodeType===1&&n.tagName!=='SCRIPT')r.appendChild(n.cloneNode(true));
@@ -765,19 +762,18 @@ function setMode(m,focus){mode=m;try{localStorage.setItem(MODEKEY,m);}catch(e){}
  for(const k in MODES){const on=k===m,t=$(MODES[k].tab);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(MODES[k].row).hidden=!on;}
  $('tabDesc').textContent=MODES[m].desc;$('shWrap').dataset.mode=m;$('shWrap').setAttribute('aria-labelledby',MODES[m].tab);$('shMsg').textContent='';
  if(focus)$(MODES[m].tab).focus();
- noteLoader();if(pendingDone)finishLoader();
  if(live){if(m==='live'&&!$('sheet').hidden)live.resume();else live.pause();}}
 for(const k in MODES){$(MODES[k].tab).addEventListener('click',()=>setMode(k));
  $(MODES[k].tab).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();setMode(e.key==='Home'?'live':e.key==='End'?'pic':(mode==='live'?'pic':'live'),true);}});}
 async function openShare(){if(!st.codes.length)return;$('sheet').hidden=false;$('shMsg').textContent='';$('txtBox').hidden=true;
  /* the panel's own bowl rests while the sheet covers it */
  PAUSED=true;hideTip();
- shortLink();$('shImg').removeAttribute('src');loaderAt=0;pendingDone=false;clearTimeout(finishLoader._t);$('shWrap').classList.add('making');$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=true;
+ shortLink();$('shImg').removeAttribute('src');$('shWrap').classList.add('making');$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=true;
  const lb=liveBowl();if(lb&&DATA){lb.serve(DATA,true);if(mode!=='live')lb.pause();}
  setMode(mode);$(MODES[mode].tab).focus({focusVisible:false});
  /* let the "Cooking..." loader paint and start moving before the picture is drawn (drawing holds up the page),
     and keep it up for at least a moment so it reads as a beat, not a flicker */
- await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,120))));shareBlob=await poster();if(shareBlob){if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(shareBlob);const fr=new FileReader();fr.onload=()=>{const im=$('shImg');im.onload=finishLoader;im.src=fr.result;};$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=false;fr.readAsDataURL(shareBlob);}}
+ const shownAt=performance.now();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,120))));shareBlob=await poster();if(shareBlob){if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(shareBlob);const fr=new FileReader();fr.onload=()=>{const im=$('shImg');im.onload=()=>setTimeout(()=>$('shWrap').classList.remove('making'),Math.max(0,900-(performance.now()-shownAt)));im.src=fr.result;};$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=false;fr.readAsDataURL(shareBlob);}}
 $('shareB').addEventListener('click',openShare);
 const closeShare=()=>{$('sheet').hidden=true;if(live)live.pause();PAUSED=false;start();$('shareB').focus();};
 $('shX').addEventListener('click',closeShare);
