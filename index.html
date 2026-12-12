@@ -36,7 +36,7 @@ body{font:15px/1.5 "SOTD Mono",ui-monospace,monospace;padding-block:20px 40px;pa
  */
 (function(){
 window.SOTD_BOWL={mount(root,host){
-const TYPES={x:{name:'None',pts:0,emoji:'⬛',food:'Nothing, just broth'},c:{name:'Too Clever',pts:15,emoji:'🤡',food:'Nori',size:.5,asp:.85},p:{name:'Plankton',pts:10,emoji:'🫧',food:'Fishcake',size:.38,asp:1},f:{name:'Schooler',pts:30,emoji:'🐟',food:'Grilled mackerel',size:.74,asp:.34},s:{name:'Rare',pts:60,emoji:'🦑',food:'Mussel',size:.5,asp:.6},d:{name:'Deep cut',pts:85,emoji:'🏮',food:'Shrimp',size:.65,asp:.85},g:{name:'One in a krillion',pts:100,emoji:'🌟',food:'Tempura shrimp',size:.74,asp:.34}};
+const TYPES={x:{name:'None',pts:0,emoji:'⬛',food:'Nothing, just broth'},c:{name:'Too Clever',pts:15,emoji:'🤡',food:'Nori',size:.48,asp:.85},p:{name:'Plankton',pts:10,emoji:'🫧',food:'Fishcake',size:.38,asp:1},f:{name:'Schooler',pts:30,emoji:'🐟',food:'Grilled mackerel',size:.74,asp:.34},s:{name:'Rare',pts:60,emoji:'🦑',food:'Mussel',size:.5,asp:.6},d:{name:'Deep cut',pts:85,emoji:'🏮',food:'Shrimp',size:.65,asp:.85},g:{name:'One in a krillion',pts:100,emoji:'🌟',food:'Tempura shrimp',size:.74,asp:.34}};
 const ORDER=['g','d','s','f','p','x'];
 const D=(o)=>Object.assign({fw:'400',fs:'16px',bw:'0px',rad:'16px',pat:'plain',patCol:'rgba(255,255,255,.6)',body:['#3d5db3','#22377a','#0f1a42'],rim:'#1b2c6e',inner:['#f4ece0','#b9a998'],broth:['#f2c878','#dc9c48','#9c5a22'],shadow:'40,5,0',steam:'255,250,240'},o);
 const STYLES=[
@@ -310,31 +310,27 @@ function grainify(g,amt){const c=g.canvas,id=g.getImageData(0,0,c.width,c.height
 const TEMPV=5;
 const SPC={},SHRIMP_IMG=new Image();SHRIMP_IMG.onload=()=>{for(const k in SPC)delete SPC[k];};SHRIMP_IMG.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFAElEQVR4nNVZz2siVxz/RKxUiAEPRlOoiiCkgY2/WNmDLngoiNCAe+0ph5KTUPbWnHrYPyDQ4x7mlD2UwkKWFWFhQ9k9lMDYmh56ECS6kGoGOqCCYSNOD5Pv+Gac2cwbZ9f2A8LMOG/e9/O+P973+33A/xxrH/PjQrygmD3fv3jr2ryuEjAKXI5F4asWtfv3z99o141uD83JGD8N/lhKBlcIkODlWFT3vHUl4e/JZOH95mSMw+0dSPIITwfvliLhdTqQIMQLSjkWhScRwazTB6Curg0zUbL+9WWnd64Bs1W3KbircDQZrToASPII4lD+5IITuCdlTaZ+erYywQlck7Mrz2suxgjlFnFHTmxHeKPAlVIe3lQSADBttSGcQnGDBNcK0upv/frMchzr3J5ERBP65Oh4Icy64fS2NFALp5Utv1+b1AzGqNTo9oBuD2D95EL/rhuwbUKpzRAAc9sd7D9WePYANx3fFoHvwl8CMF/9wf5jxZtK4mRFEcmzzGAyhZOj45WFU8cEhHhBqZTyK98LbBF4OngHSR5pDkrCA+7asxPYduLLm2uEE0kIXdVsyGmtYBZpPgZZWwTUdDetpG6Fbk7GKJu8xwptjPkAUJuklfn33IGjVILyfLp++Y+ErH99YfMy4v3zN1ry50Yxw03AikSj28Pe999ajpm22tr1QGxDHMrauGWJOC5oUpshpAD4qkXsmQhqhlmnj1AwAAxl+KpFVFpt5MQ2sv51xSmROwlY2TXVutNWG0/qrwEAh9s7AABPImJv8lQSYQDlTp98SuElYetlKxIkaOaXnwEAYvbhwn+APmI1uj3NV4jEtNXGrNOHJI+we/6Ci4AtE2LDnwCVTG4jCIgj1SRMcFeYJbBmFwoGUAunubTAvRMTGXEoA7gtKbMPdatvBUke8U53J5YOY0K8oOQ2grpnRq2Q4BR9CGwnA1DNq1LK40n9tW2HdrUvZCTCgjRmtsEBag/p/sEjAOp+YbfYcX1rZx0+txHUBKd7QK+hRreHLb8fmQf3dCVn/fTM1h6xVDptJnw5FtVWmRWeBZkU1ReZB/cW3inHorDT+Fq6M0cwq5nPd79RAGD3/MWaEC8o4lDWtEDhlAVFJLsRDHCJAAnP2q0QLyihYEAjQ4KTVj7kLzxwTQNG4YkQwcwXCLNO3/bubYQrPmAVLYzPm5Mx9i/errF7CIHHbFhwa0CIF0wTL6edCEme7+bGPcFOGOXSAJWSh9s7EOIF5UMnMI1uz7L/05yMEQoGIA5lXN5cQ5JH2o9I2YUjE/JVi6iU8ijHotzHSEK8oBxu78CTiKBSyuP+wSOEc0lc3lxDHMrc3W5uE5p1+pjiNosEUIaa4JlNaHxWC6cXyE5bbXhTSWQAZKAWPDy1syMNkK16U0l4EhHL9MAMFJ1Ye3cS/wlcBMi2ATVfYVPhu/qdrOmYEXYahRxpgEiwk1r5Azk7W/D7qkVI8gizTl/7AfPTHh5w+YBRkJOjY117JbcR1Eg0J2P8+MMBAGgVF10Dap8phHlS5/SoiosA9YPIkak7Vz890wiQeewx58PAbe6DeQ2Q2gyhdSXhi88+BwDH52zcA2rhtELFOzCvfammZYsWNj34/bc/tRY9geL9MmfFjgYZSbSuJADQNbiMIGFDwYArghMcD2589bV6IvPXq4VvUJlJKQJbUrJZ6Sc9I+NFLZzWncSvuov9n8W/dnv44Q1HMFUAAAAASUVORK5CYII=';
 
-/* nori: a sheet of dark green seaweed, drawn on the 48px pixel grid. Slightly uneven edges, a soft sheen
-   along the upper left, darker along the lower right, and the speckled texture real nori has */
+/* nori: a clean sheet of dark green seaweed, drawn on the 48px pixel grid. Straight edges, a halftone dot texture
+   (denser and lighter toward the top-left, where the light catches it), and one end darker where it has soaked in the broth */
 function seaweedSprite(KEY){const N=48,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
- const C={base:'#1f4a2e',lt:'#2d6440',hi:'#4a8a5c',dk:'#132e1d',spk:'#16351f',glint:'#6fae7e'};
- const M=new Uint8Array(N*N);
- const x0=9,x1=39,y0=6,y1=42;   /* a 30 x 36 sheet, a little taller than wide */
- const wob=(t,k)=>Math.round(Math.sin(t*.5+k)*.55+Math.sin(t*1.2+k*2)*.3);
- for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-  const l=x0+wob(y,1),r=x1+wob(y,4),t=y0+wob(x,2),b=y1+wob(x,5);
-  if(x>=l&&x<r&&y>=t&&y<b)M[y*N+x]=1;}
- /* deterministic speckles */
- let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(!M[i])continue;
-  const ul=(y>0&&!M[i-N])||(x>0&&!M[i-1]),dr=(y<N-1&&!M[i+N])||(x<N-1&&!M[i+1]);
-  /* a soft diagonal sheen across the upper-left third */
-  const d=(x-x0)+(y-y0);let col=C.base;
-  if(d>8&&d<16)col=C.lt;
-  if(d>10&&d<13)col=C.hi;
-  if(rnd()<.12)col=C.spk;
-  if(ul)col=C.hi;if(dr)col=C.dk;
+ const C={base:'#1f4a2c',dot:'#3b7a48',dot2:'#5c9c62',edge:'#4f8f5a',dk:'#13301c',wet:'#1a3320',wetdot:'#2b4f32'};
+ const x0=10,x1=38,y0=7,y1=41;   /* a 28 x 34 sheet */
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+  const wet=y>=y1-8;                                   /* the soaked end */
+  const light=1-((x-x0)/(x1-x0)*.55+(y-y0)/(y1-y0)*.45);  /* 1 at the top-left corner, 0 at the bottom-right */
+  let col=wet?C.wet:C.base;
+  /* halftone: an ordered (Bayer) dither, so the dots thin out smoothly away from the light */
+  const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],th=(B4[(y%4)*4+(x%4)]+.5)/16;
+  if(wet){if(th<light*.35)col=C.wetdot;}
+  else if(th<light*.62)col=(th<light*.22&&light>.7)?C.dot2:C.dot;
+  /* crisp edges: lit top and left, shaded bottom and right */
+  if(y===y0||x===x0)col=wet?C.wetdot:C.edge;
+  if(y===y1-1||x===x1-1)col=C.dk;
   g.fillStyle=col;g.fillRect(x,y,1,1);}
- /* two little glints on the sheen */
- g.fillStyle=C.glint;g.fillRect(x0+5,y0+6,2,1);g.fillRect(x0+4,y0+7,1,1);
- /* 1px key outline */
- g.fillStyle=KEY;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(M[i])continue;if((y>0&&M[i-N])||(y<N-1&&M[i+N])||(x>0&&M[i-1])||(x<N-1&&M[i+1]))g.fillRect(x,y,1,1);}
+ /* a thin line where the sheet meets the broth */
+ g.fillStyle=C.dk;g.fillRect(x0+1,y1-9,x1-x0-2,1);
+ /* 1px key outline, straight all round */
+ g.fillStyle=KEY;g.fillRect(x0-1,y0-1,x1-x0+2,1);g.fillRect(x0-1,y1,x1-x0+2,1);g.fillRect(x0-1,y0,1,y1-y0);g.fillRect(x1,y0,1,y1-y0);
  return cv;}
 function sprites(S){const KEY=S.id+'|'+TEMPV;if(SPC[KEY])return SPC[KEY];const o={th:{}},A=S.art||{k:'paint'};S.P=Object.assign({},BASEPAL,S.pal||{});
  for(const c in PARTS){const cvs=ARTS[A.k](c,S,A);o[c]=cvs;const t=document.createElement('canvas');t.width=t.height=96;t.getContext('2d').drawImage(cvs,0,0,96,96);o.th[c]=t.toDataURL();}
@@ -438,7 +434,7 @@ function drawItem(g,G,SP,it,x,y,k,sc,sx,sy,spin){const s=TYPES[it.c].size*1.32*(
  g.save();g.translate(x,y);g.scale(sx,sy*k);g.rotate(it.a+st.rot+spin);if(STY.art&&STY.art.k==='pixel')g.imageSmoothingEnabled=false;
   if(TIER[it.c]&&it.c!=='g'){const strong=it.c==='s'||it.c==='d',col=it.c==='s'?'#ff4f5e':it.c==='d'?'#b48cff':TIER[it.c][0],tc=tintOf(SP[it.c],col),o=s/SP[it.c].width*(it.c==='d'?1.9:strong?2.4:1.6),d=o*.7;g.shadowColor=col;g.shadowBlur=o*(it.c==='d'?3.4:strong?4:3);g.globalAlpha=strong?1:.8;for(const[dx,dy]of strong?[[o,0],[-o,0],[0,o],[0,-o],[d,d],[-d,d],[d,-d],[-d,-d]]:[[o,0],[-o,0],[0,o],[0,-o]])g.drawImage(tc,-s/2+dx,-s/2+dy,s,s);g.shadowBlur=0;g.globalAlpha=1;}
   g.drawImage(SP[it.c],-s/2,-s/2,s,s);g.restore();}
-function shadow(g,G,it,x,y,a){const T=TYPES[it.c],s=T.size*1.32*G.R*it.sc;g.save();g.translate(x+s*.05,y+s*.06*G.k);g.scale(1,G.k);g.rotate(it.a+st.rot);g.scale(1,T.asp);if(STY.flat){g.fillStyle=`rgba(${STY.shadow},${.22*a})`;g.beginPath();g.arc(0,0,s*.4,0,7);g.fill();g.restore();return;}const r=g.createRadialGradient(0,0,0,0,0,s*.46);r.addColorStop(0,`rgba(${STY.shadow},${.38*a})`);r.addColorStop(.6,`rgba(${STY.shadow},${.25*a})`);r.addColorStop(1,`rgba(${STY.shadow},0)`);g.fillStyle=r;g.beginPath();g.arc(0,0,s*.46,0,7);g.fill();g.restore();}
+function shadow(g,G,it,x,y,a){if(it.c==='c')return;/* the nori lies flat on the broth: no shadow */const T=TYPES[it.c],s=T.size*1.32*G.R*it.sc;g.save();g.translate(x+s*.05,y+s*.06*G.k);g.scale(1,G.k);g.rotate(it.a+st.rot);g.scale(1,T.asp);if(STY.flat){g.fillStyle=`rgba(${STY.shadow},${.22*a})`;g.beginPath();g.arc(0,0,s*.4,0,7);g.fill();g.restore();return;}const r=g.createRadialGradient(0,0,0,0,0,s*.46);r.addColorStop(0,`rgba(${STY.shadow},${.38*a})`);r.addColorStop(.6,`rgba(${STY.shadow},${.25*a})`);r.addColorStop(1,`rgba(${STY.shadow},0)`);g.fillStyle=r;g.beginPath();g.arc(0,0,s*.46,0,7);g.fill();g.restore();}
 let PXU=0;function star(g,x,y,s){if(PXU){const P=PXU,X=Math.round(x/P)*P,Y=Math.round(y/P)*P,n=Math.max(1,Math.round(s/P*.8));g.fillRect(X-P/2,Y-P*(n+.5),P,P*(2*n+1));g.fillRect(X-P*(n+.5),Y-P/2,P*(2*n+1),P);if(n>2){g.fillRect(X-P*1.5,Y-P*1.5,P*3,P*3);}return;}g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);g.quadraticCurveTo(x,y,x,y-s);g.fill();}
 
 /* ---------- the scene ---------- */
@@ -613,7 +609,7 @@ function shortLink(){const key=link();if(shortFor===key&&shortP)return shortP;sh
   .then(r=>r.ok?r.json():null).then(j=>j&&/^https:\/\/[^/]+\/[A-Za-z0-9]{6}$/.test(j.url)?j.url:key).catch(()=>key).then(u=>{if(u===key)shortFor=null;/* try again next time */else shortReady=u;return u;}).finally(()=>clearTimeout(tm));}
 const textOf=()=>`Krillion${st.num?' #'+st.num:''} 🦐\n${finalScore()}\n\n${st.codes.map(c=>TYPES[c].emoji).join('')}`;
 /* place toppings in reading order, then relax them so every outline sits inside the broth (at any spin) and none overlap */
-const EXT={c:[.32,.39],p:[.44,.44],f:[.47,.17],s:[.46,.36],d:[.37,.53],g:[.5,.2]};
+const EXT={c:[.37,.43],p:[.44,.44],f:[.47,.17],s:[.46,.36],d:[.37,.53],g:[.5,.2]};
 function layout(codes){let seed=7;for(const c of codes.join(''))seed=(seed*31+c.charCodeAt(0))%2147483646+1;const n=codes.length,rows=n<=4?1:n<=8?2:3,per=Math.ceil(n/rows),vs=rows===1?[0]:rows===2?[-.3,.32]:[-.46,0,.46];
  const base=()=>{const R=rng(seed);return codes.map((c,i)=>{const r=Math.floor(i/per),k=Math.min(per,n-r*per),j=i-r*per,v=vs[r],w=Math.sqrt(1-v*v)*.62,u=-w+2*w*(j+.5)/k;
   return{c,u:u+(R()-.5)*.03,v:v+(R()-.5)*.04,a:(c==='g'?-.35:c==='f'?.12:c==='s'?-.15:0)+(R()-.5)*.4,sc:1,land:0,fx:false};});};
@@ -635,7 +631,7 @@ function layout(codes){let seed=7;for(const c of codes.join(''))seed=(seed*31+c.
  return items;}
 
 let DATA=null;
-function serve(d){if(!d||!d.codes||!d.codes.length)return false;DATA=d;hideTip();setErr('');
+function serve(d,instant){if(!d||!d.codes||!d.codes.length)return false;DATA=d;hideTip();setErr('');
  st.codes=d.codes;st.num=d.num;st.total=d.total;st.items=layout(d.codes);st.home={from:st.rot,to:Math.round(st.rot/(2*Math.PI))*2*Math.PI};
  /* each topping carries the round it came from: the player's answer, the points earned and the tier name */
  st.items.forEach((it,i)=>{const r=(d.rounds||[])[i]||{};it.ans=r.answer||'';it.q=r.question||'';it.pts=r.points??TYPES[it.c].pts;it.tierName=r.tierName||TYPES[it.c].name;});
@@ -643,6 +639,8 @@ function serve(d){if(!d||!d.codes||!d.codes.length)return false;DATA=d;hideTip()
  st.drops=[];st.rips=[];st.fx=[];st.target=0;st.shown=0;st.done=false;
  $('pz').textContent=st.num?`Krillion #${st.num}`:'Krillion';const sc=$('score');sc.hidden=false;sc.textContent='0';sc.classList.remove('float');$('shareB').disabled=false;
  $('cv').setAttribute('aria-label','Bowl of noodle soup with, in order: '+st.items.map(it=>it.c==='x'?'nothing':`${TYPES[it.c].food.toLowerCase()} (${it.ans||'no answer'}, ${it.pts} points)`).join(', '));
+ /* instant: the bowl is already plated (no drop-in, no count-up), as in the share sheet's preview */
+ if(instant){const past=performance.now()-1e4;st.items.forEach(it=>{it.land=past;it.fx=true;});st.lastLand=past;st.done=true;st.target=st.shown=finalScore();sc.textContent=st.target;if(!RM)sc.classList.add('float');}
  start();return true;}
 function setErr(msg){const sb=root.querySelector('.scorebox');sb.classList.toggle('empty',!!msg);$('err').textContent=msg||'';}
 function showEmpty(msg){DATA=null;hideTip();st.items=[];st.codes=[];st.fx=[];st.drops=[];st.rips=[];st.done=true;st.target=st.shown=0;
@@ -756,7 +754,7 @@ async function openShare(){if(!st.codes.length)return;$('sheet').hidden=false;$(
  /* the panel's own bowl rests while the sheet covers it */
  PAUSED=true;hideTip();
  shortLink();$('shImg').removeAttribute('src');$('shWrap').classList.add('making');$('saveB').disabled=$('copyI').disabled=$('shareI').disabled=true;
- const lb=liveBowl();if(lb&&DATA){lb.serve(DATA);if(mode!=='live')lb.pause();}
+ const lb=liveBowl();if(lb&&DATA){lb.serve(DATA,true);if(mode!=='live')lb.pause();}
  setMode(mode);$(MODES[mode].tab).focus({focusVisible:false});
  /* let the "Cooking..." loader paint and start moving before the picture is drawn (drawing holds up the page),
     and keep it up for at least a moment so it reads as a beat, not a flicker */
