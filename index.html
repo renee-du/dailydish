@@ -36,7 +36,7 @@ body{font:15px/1.5 "SOTD Mono",ui-monospace,monospace;padding-block:20px 40px;pa
  */
 (function(){
 window.SOTD_BOWL={mount(root,host){
-const TYPES={x:{name:'None',pts:0,emoji:'⬛',food:'Nothing, just broth'},c:{name:'Too Clever',pts:15,emoji:'🤡',food:'Fishcake',size:.38,asp:1},p:{name:'Plankton',pts:10,emoji:'🫧',food:'Fishcake',size:.38,asp:1},f:{name:'Schooler',pts:30,emoji:'🐟',food:'Grilled mackerel',size:.74,asp:.34},s:{name:'Rare',pts:60,emoji:'🦑',food:'Mussel',size:.5,asp:.6},d:{name:'Deep cut',pts:85,emoji:'🏮',food:'Shrimp',size:.65,asp:.85},g:{name:'One in a krillion',pts:100,emoji:'🌟',food:'Tempura shrimp',size:.74,asp:.34}};
+const TYPES={x:{name:'None',pts:0,emoji:'⬛',food:'Nothing, just broth'},c:{name:'Too Clever',pts:15,emoji:'🤡',food:'Nori',size:.5,asp:.85},p:{name:'Plankton',pts:10,emoji:'🫧',food:'Fishcake',size:.38,asp:1},f:{name:'Schooler',pts:30,emoji:'🐟',food:'Grilled mackerel',size:.74,asp:.34},s:{name:'Rare',pts:60,emoji:'🦑',food:'Mussel',size:.5,asp:.6},d:{name:'Deep cut',pts:85,emoji:'🏮',food:'Shrimp',size:.65,asp:.85},g:{name:'One in a krillion',pts:100,emoji:'🌟',food:'Tempura shrimp',size:.74,asp:.34}};
 const ORDER=['g','d','s','f','p','x'];
 const D=(o)=>Object.assign({fw:'400',fs:'16px',bw:'0px',rad:'16px',pat:'plain',patCol:'rgba(255,255,255,.6)',body:['#3d5db3','#22377a','#0f1a42'],rim:'#1b2c6e',inner:['#f4ece0','#b9a998'],broth:['#f2c878','#dc9c48','#9c5a22'],shadow:'40,5,0',steam:'255,250,240'},o);
 const STYLES=[
@@ -310,9 +310,35 @@ function grainify(g,amt){const c=g.canvas,id=g.getImageData(0,0,c.width,c.height
 const TEMPV=5;
 const SPC={},SHRIMP_IMG=new Image();SHRIMP_IMG.onload=()=>{for(const k in SPC)delete SPC[k];};SHRIMP_IMG.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFAElEQVR4nNVZz2siVxz/RKxUiAEPRlOoiiCkgY2/WNmDLngoiNCAe+0ph5KTUPbWnHrYPyDQ4x7mlD2UwkKWFWFhQ9k9lMDYmh56ECS6kGoGOqCCYSNOD5Pv+Gac2cwbZ9f2A8LMOG/e9/O+P973+33A/xxrH/PjQrygmD3fv3jr2ryuEjAKXI5F4asWtfv3z99o141uD83JGD8N/lhKBlcIkODlWFT3vHUl4e/JZOH95mSMw+0dSPIITwfvliLhdTqQIMQLSjkWhScRwazTB6Curg0zUbL+9WWnd64Bs1W3KbircDQZrToASPII4lD+5IITuCdlTaZ+erYywQlck7Mrz2suxgjlFnFHTmxHeKPAlVIe3lQSADBttSGcQnGDBNcK0upv/frMchzr3J5ERBP65Oh4Icy64fS2NFALp5Utv1+b1AzGqNTo9oBuD2D95EL/rhuwbUKpzRAAc9sd7D9WePYANx3fFoHvwl8CMF/9wf5jxZtK4mRFEcmzzGAyhZOj45WFU8cEhHhBqZTyK98LbBF4OngHSR5pDkrCA+7asxPYduLLm2uEE0kIXdVsyGmtYBZpPgZZWwTUdDetpG6Fbk7GKJu8xwptjPkAUJuklfn33IGjVILyfLp++Y+ErH99YfMy4v3zN1ry50Yxw03AikSj28Pe999ajpm22tr1QGxDHMrauGWJOC5oUpshpAD4qkXsmQhqhlmnj1AwAAxl+KpFVFpt5MQ2sv51xSmROwlY2TXVutNWG0/qrwEAh9s7AABPImJv8lQSYQDlTp98SuElYetlKxIkaOaXnwEAYvbhwn+APmI1uj3NV4jEtNXGrNOHJI+we/6Ci4AtE2LDnwCVTG4jCIgj1SRMcFeYJbBmFwoGUAunubTAvRMTGXEoA7gtKbMPdatvBUke8U53J5YOY0K8oOQ2grpnRq2Q4BR9CGwnA1DNq1LK40n9tW2HdrUvZCTCgjRmtsEBag/p/sEjAOp+YbfYcX1rZx0+txHUBKd7QK+hRreHLb8fmQf3dCVn/fTM1h6xVDptJnw5FtVWmRWeBZkU1ReZB/cW3inHorDT+Fq6M0cwq5nPd79RAGD3/MWaEC8o4lDWtEDhlAVFJLsRDHCJAAnP2q0QLyihYEAjQ4KTVj7kLzxwTQNG4YkQwcwXCLNO3/bubYQrPmAVLYzPm5Mx9i/errF7CIHHbFhwa0CIF0wTL6edCEme7+bGPcFOGOXSAJWSh9s7EOIF5UMnMI1uz7L/05yMEQoGIA5lXN5cQ5JH2o9I2YUjE/JVi6iU8ijHotzHSEK8oBxu78CTiKBSyuP+wSOEc0lc3lxDHMrc3W5uE5p1+pjiNosEUIaa4JlNaHxWC6cXyE5bbXhTSWQAZKAWPDy1syMNkK16U0l4EhHL9MAMFJ1Ye3cS/wlcBMi2ATVfYVPhu/qdrOmYEXYahRxpgEiwk1r5Azk7W/D7qkVI8gizTl/7AfPTHh5w+YBRkJOjY117JbcR1Eg0J2P8+MMBAGgVF10Dap8phHlS5/SoiosA9YPIkak7Vz890wiQeewx58PAbe6DeQ2Q2gyhdSXhi88+BwDH52zcA2rhtELFOzCvfammZYsWNj34/bc/tRY9geL9MmfFjgYZSbSuJADQNbiMIGFDwYArghMcD2589bV6IvPXq4VvUJlJKQJbUrJZ6Sc9I+NFLZzWncSvuov9n8W/dnv44Q1HMFUAAAAASUVORK5CYII=';
 
+/* nori: a sheet of dark green seaweed, drawn on the 48px pixel grid. Slightly uneven edges, a soft sheen
+   along the upper left, darker along the lower right, and the speckled texture real nori has */
+function seaweedSprite(KEY){const N=48,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
+ const C={base:'#1f4a2e',lt:'#2d6440',hi:'#4a8a5c',dk:'#132e1d',spk:'#16351f',glint:'#6fae7e'};
+ const M=new Uint8Array(N*N);
+ const x0=9,x1=39,y0=6,y1=42;   /* a 30 x 36 sheet, a little taller than wide */
+ const wob=(t,k)=>Math.round(Math.sin(t*.5+k)*.55+Math.sin(t*1.2+k*2)*.3);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const l=x0+wob(y,1),r=x1+wob(y,4),t=y0+wob(x,2),b=y1+wob(x,5);
+  if(x>=l&&x<r&&y>=t&&y<b)M[y*N+x]=1;}
+ /* deterministic speckles */
+ let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(!M[i])continue;
+  const ul=(y>0&&!M[i-N])||(x>0&&!M[i-1]),dr=(y<N-1&&!M[i+N])||(x<N-1&&!M[i+1]);
+  /* a soft diagonal sheen across the upper-left third */
+  const d=(x-x0)+(y-y0);let col=C.base;
+  if(d>8&&d<16)col=C.lt;
+  if(d>10&&d<13)col=C.hi;
+  if(rnd()<.12)col=C.spk;
+  if(ul)col=C.hi;if(dr)col=C.dk;
+  g.fillStyle=col;g.fillRect(x,y,1,1);}
+ /* two little glints on the sheen */
+ g.fillStyle=C.glint;g.fillRect(x0+5,y0+6,2,1);g.fillRect(x0+4,y0+7,1,1);
+ /* 1px key outline */
+ g.fillStyle=KEY;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(M[i])continue;if((y>0&&M[i-N])||(y<N-1&&M[i+N])||(x>0&&M[i-1])||(x<N-1&&M[i+1]))g.fillRect(x,y,1,1);}
+ return cv;}
 function sprites(S){const KEY=S.id+'|'+TEMPV;if(SPC[KEY])return SPC[KEY];const o={th:{}},A=S.art||{k:'paint'};S.P=Object.assign({},BASEPAL,S.pal||{});
  for(const c in PARTS){const cvs=ARTS[A.k](c,S,A);o[c]=cvs;const t=document.createElement('canvas');t.width=t.height=96;t.getContext('2d').drawImage(cvs,0,0,96,96);o.th[c]=t.toDataURL();}
- o.c=o.p;o.th.c=o.th.p;
+ o.c=seaweedSprite((A&&A.key)||'#0a1220');{const t=document.createElement('canvas');t.width=t.height=96;t.getContext('2d').drawImage(o.c,0,0,96,96);o.th.c=t.toDataURL();}
  return SPC[KEY]=o;}
 
 /* ---------- bowl geometry ---------- */
@@ -587,7 +613,7 @@ function shortLink(){const key=link();if(shortFor===key&&shortP)return shortP;sh
   .then(r=>r.ok?r.json():null).then(j=>j&&/^https:\/\/[^/]+\/[A-Za-z0-9]{6}$/.test(j.url)?j.url:key).catch(()=>key).then(u=>{if(u===key)shortFor=null;/* try again next time */else shortReady=u;return u;}).finally(()=>clearTimeout(tm));}
 const textOf=()=>`Krillion${st.num?' #'+st.num:''} 🦐\n${finalScore()}\n\n${st.codes.map(c=>TYPES[c].emoji).join('')}`;
 /* place toppings in reading order, then relax them so every outline sits inside the broth (at any spin) and none overlap */
-const EXT={c:[.44,.44],p:[.44,.44],f:[.47,.17],s:[.46,.36],d:[.37,.53],g:[.5,.2]};
+const EXT={c:[.32,.39],p:[.44,.44],f:[.47,.17],s:[.46,.36],d:[.37,.53],g:[.5,.2]};
 function layout(codes){let seed=7;for(const c of codes.join(''))seed=(seed*31+c.charCodeAt(0))%2147483646+1;const n=codes.length,rows=n<=4?1:n<=8?2:3,per=Math.ceil(n/rows),vs=rows===1?[0]:rows===2?[-.3,.32]:[-.46,0,.46];
  const base=()=>{const R=rng(seed);return codes.map((c,i)=>{const r=Math.floor(i/per),k=Math.min(per,n-r*per),j=i-r*per,v=vs[r],w=Math.sqrt(1-v*v)*.62,u=-w+2*w*(j+.5)/k;
   return{c,u:u+(R()-.5)*.03,v:v+(R()-.5)*.04,a:(c==='g'?-.35:c==='f'?.12:c==='s'?-.15:0)+(R()-.5)*.4,sc:1,land:0,fx:false};});};
