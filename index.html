@@ -399,7 +399,7 @@ function drawFx(g,G,now){const newer=f=>{let m=1;for(const o of st.fx)if(o.t>f.t
  for(const f of st.fx){const T=TYPES[f.c],[col,rank]=TIER[f.c],pts=T.pts,age=(now-f.t)/1000,[x,y]=proj(G,f.it.u,f.it.v);let rs=f.seed;const rnd=()=>{rs=(rs*9301+49297)%233280;return rs/233280;};g.save();
   {/* slow float: the tier name drifts up out of the broth, sways a little, lingers, then floats away */
    const im=bigText((f.it.tierName||T.name).toUpperCase(),col),sc=P*.62,w=im.width*sc,hh=im.height*sc,cx2=Math.max(G.cx-R*1.05+w/2,Math.min(G.cx+R*1.05-w/2,x)),nw=Math.min(1,newer(f));
-   const word=(cxw,cyw,sx,sy,a)=>{if(a<=0)return;const W2=w*sx,H2=hh*sy,X=sn(cxw-W2/2),Y=sn(cyw-H2/2);g.imageSmoothingEnabled=false;g.globalAlpha=a;g.shadowColor='rgba(4,10,22,.9)';g.shadowBlur=R*.06;g.drawImage(im,X,Y,W2,H2);g.drawImage(im,X,Y,W2,H2);g.shadowColor=col;g.shadowBlur=R*.13;g.drawImage(im,X,Y,W2,H2);g.drawImage(im,X,Y,W2,H2);g.shadowBlur=R*.06;g.drawImage(im,X,Y,W2,H2);g.drawImage(im,X,Y,W2,H2);g.shadowBlur=R*.02;g.drawImage(im,X,Y,W2,H2);g.shadowBlur=0;g.globalAlpha=1;};
+   const word=(cxw,cyw,sx,sy,a)=>{if(a<=0)return;const W2=w*sx,H2=hh*sy,X=sn(cxw-W2/2),Y=sn(cyw-H2/2);g.imageSmoothingEnabled=false;g.globalAlpha=a;g.shadowColor='rgba(4,10,22,.9)';g.shadowBlur=R*.06;g.drawImage(im,X,Y,W2,H2);g.drawImage(im,X,Y,W2,H2);g.shadowColor=col;g.shadowBlur=R*.08;g.drawImage(im,X,Y,W2,H2);g.drawImage(im,X,Y,W2,H2);g.shadowBlur=R*.045;g.drawImage(im,X,Y,W2,H2);g.drawImage(im,X,Y,W2,H2);g.shadowBlur=R*.02;g.drawImage(im,X,Y,W2,H2);g.shadowBlur=0;g.globalAlpha=1;};
    {
     const q=Math.min(1,age/.75),e=1-Math.pow(1-q,3),out=age>1.35?Math.min(1,(age-1.35)/.6):0,
      yy=y-R*.03-R*.17*e-out*R*.12,xx=cx2+Math.sin(age*3.2)*R*.012*(1-out*.5),s=.88+.12*e;
